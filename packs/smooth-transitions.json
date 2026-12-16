@@ -1,0 +1,46 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "smooth-transitions",
+  "name": "Smooth Transitions",
+  "description": "Six transitions with timings that feel right out of the box. Select the clip after the cut, then click one.",
+  "license": "Offcut presets, free to use in any video.",
+  "items": [
+    {
+      "type": "transition",
+      "id": "cross-dissolve",
+      "name": "Soft dissolve",
+      "dur": 1
+    },
+    {
+      "type": "transition",
+      "id": "dip-to-black",
+      "name": "Dip to black",
+      "dur": 0.8
+    },
+    {
+      "type": "transition",
+      "id": "dip-to-white",
+      "name": "Flash",
+      "dur": 0.4
+    },
+    {
+      "type": "transition",
+      "id": "wipe-left",
+      "name": "Wipe",
+      "dur": 0.6
+    },
+    {
+      "type": "transition",
+      "id": "push",
+      "name": "Push",
+      "dur": 0.5
+    },
+    {
+      "type": "transition",
+      "id": "zoom",
+      "name": "Zoom punch",
+      "dur": 0.35
+    }
+  ]
+}

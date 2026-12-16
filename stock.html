@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free stock — Offcut</title>
+<meta name="description" content="Free stock videos, music and sound effects you can drop straight into the Offcut editor.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/site.css"></head>
+<body>
+<div data-header></div>
+<main class="wrap">
+  <section class="page-hero"><h1>Free stock for your next edit</h1>
+  <p>Videos, music and sound effects from Mixkit, free for personal and commercial videos. Press Add to project and they land in your editor's bin.</p></section>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-videos" aria-selected="true" data-tab="videos">Videos</button>
+    <button role="tab" id="tab-music" aria-selected="false" data-tab="music">Music</button>
+    <button role="tab" id="tab-sfx" aria-selected="false" data-tab="sfx">Sound effects</button>
+  </div>
+  <div class="toolbar"><input id="q" class="field" type="search" placeholder="Search stock, like city, ocean, whoosh" aria-label="Search stock"><span class="count" id="count"></span></div>
+  <div class="chips" id="cats" style="margin-bottom:22px"></div>
+  <div id="results" aria-live="polite"></div>
+</main>
+<div class="cta-bar" id="cta" hidden><span id="cta-text"></span><a class="btn primary" href="editor.html">Open editor</a></div>
+<div data-footer></div>
+<script type="module" src="js/stock.js"></script>
+</body></html>

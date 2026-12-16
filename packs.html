@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset packs — Offcut</title>
+<meta name="description" content="Free looks, titles, captions, transitions, sound effects and music packs for the Offcut video editor.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/packs.css"></head>
+<body>
+<p class="announce">Every pack is free. No account, no checkout. Add it and it's in your editor.</p>
+<div data-header></div>
+<main>
+  <section id="store">
+    <section class="store-hero wrap">
+      <div class="copy">
+        <h1>Asset packs for faster edits</h1>
+        <p>Looks, titles, captions, transitions, sound effects and music, grouped into packs you can add to the editor in one click.</p>
+        <p><a class="btn primary" href="#all-packs">Browse packs</a></p>
+      </div>
+      <div class="collage" aria-hidden="true" id="collage"></div>
+    </section>
+    <section class="wrap" id="all-packs">
+      <div class="store-bar">
+        <div class="chips" id="kinds" role="group" aria-label="Filter packs"></div>
+        <input id="q" class="field" type="search" placeholder="Search packs, like whoosh or captions" aria-label="Search packs">
+      </div>
+      <p class="count" id="count"></p>
+      <div id="cards" aria-live="polite"></div>
+    </section>
+  </section>
+  <section id="detail" class="wrap" hidden></section>
+</main>
+<div class="cta-bar" id="cta" hidden><span id="cta-text"></span><a class="btn primary" href="editor.html">Open editor</a></div>
+<div data-footer></div>
+<script type="module" src="js/packs.js"></script>
+</body></html>

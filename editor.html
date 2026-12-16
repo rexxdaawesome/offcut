@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor — Offcut</title>
+<meta name="description" content="The Offcut video editor: timeline, effect controls, text effects, looks and export, free in your browser.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/editor.css"></head>
+<body class="ed">
+<header class="topbar">
+  <a class="home" href="index.html" aria-label="Offcut projects" id="home-logo"></a>
+  <nav class="ws" aria-label="Workspaces"><a href="index.html">Projects</a><a href="editor.html" aria-current="page">Edit</a><a href="stock.html">Stock</a><a href="effects.html">Effects</a><a href="packs.html">Asset packs</a></nav>
+  <div class="title"><input id="proj-name" aria-label="Project name" value="Untitled project"><span id="save-state">Saved</span></div>
+  <button class="tb-btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="tb-btn" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+  <span id="export-hint" class="export-hint" aria-live="polite"></span><button class="btn primary" id="export-video" aria-describedby="export-hint">Export video</button>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main class="grid">
+  <!-- Upper left: Effect Controls / Source / Audio Track Mixer -->
+  <section class="panel p-ec" aria-label="Effect Controls">
+    <div class="ptabs" role="tablist" data-group="left"><button role="tab" aria-selected="true" data-pane="ec">Effect Controls</button><button role="tab" aria-selected="false" data-pane="src">Source</button><button role="tab" aria-selected="false" data-pane="mix">Audio Track Mixer</button></div>
+    <div class="pane" data-pane="ec" id="ec"></div>
+    <div class="pane" data-pane="src" id="src" hidden></div>
+    <div class="pane" data-pane="mix" id="mix" hidden></div>
+  </section>
+  <!-- Program monitor -->
+  <section class="panel p-pm" aria-label="Program monitor">
+    <div class="ptabs"><button role="tab" aria-selected="true" id="pm-title">Program</button></div>
+    <div class="monitor"><div class="stage" id="stage"><canvas id="screen" width="1280" height="720"></canvas></div></div>
+    <div class="mbar"><span class="tc blue" id="tc-now">00:00:00:00</span><select id="quality" aria-label="Preview quality"><option value="1">Full</option><option value="0.5">1/2</option></select><span class="tc" id="tc-dur">00:00:00:00</span></div>
+    <div class="scrub" id="scrub"><div class="scrub-fill" id="scrub-fill"></div><div class="scrub-head" id="scrub-head"></div></div>
+    <div class="transport">
+      <button data-act="marker" title="Add marker (M)" aria-label="Add marker"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-5-6 5z"/></svg></button>
+      <button data-act="prev-edit" title="Previous edit (Up)" aria-label="Go to previous edit"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6M6 6v12"/></svg></button>
+      <button data-act="step-back" title="Step back one frame (Left)" aria-label="Step back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button data-act="play" class="play" title="Play (Space)" aria-label="Play" id="play-btn"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <button data-act="step-fwd" title="Step forward one frame (Right)" aria-label="Step forward"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button data-act="next-edit" title="Next edit (Down)" aria-label="Go to next edit"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6M18 6v12"/></svg></button>
+      <button data-act="export-frame" title="Export frame (Shift+E)" aria-label="Export frame"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></button>
+    </div>
+  </section>
+  <!-- Right: Text / Looks / Transitions -->
+  <section class="panel p-es" aria-label="Effects browser">
+    <div class="ptabs" role="tablist" data-group="right"><button role="tab" aria-selected="true" data-pane="text">Text</button><button role="tab" aria-selected="false" data-pane="looks">Looks</button><button role="tab" aria-selected="false" data-pane="trans">Transitions</button><button role="tab" aria-selected="false" data-pane="packs">Packs</button></div>
+    <div class="pane" data-pane="text"><div class="tiles" id="tiles-text"></div></div>
+    <div class="pane" data-pane="looks" hidden><div class="tiles" id="tiles-looks"></div></div>
+    <div class="pane" data-pane="trans" hidden><div class="tiles" id="tiles-trans"></div></div>
+    <div class="pane" data-pane="packs" hidden id="packs-pane"></div>
+  </section>
+  <!-- Bottom left: Project bin -->
+  <section class="panel p-bin" aria-label="Project">
+    <div class="ptabs" role="tablist" data-group="bin"><button role="tab" aria-selected="true" data-pane="bin" id="bin-title">Project</button><button role="tab" aria-selected="false" data-pane="markers">Markers</button><button role="tab" aria-selected="false" data-pane="history">History</button></div>
+    <div class="pane" data-pane="bin">
+      <div class="binbar"><label class="btn small" for="file-in">Import</label><input id="file-in" type="file" accept="video/*,audio/*,image/*" multiple hidden><a class="btn small" href="stock.html">Free stock</a><span id="bin-count"></span></div>
+      <div class="bin" id="bin" tabindex="0" aria-label="Media in this project. Drop files here."></div>
+    </div>
+    <div class="pane" data-pane="markers" hidden id="markers"></div>
+    <div class="pane" data-pane="history" hidden id="history"></div>
+  </section>
+  <!-- Tools -->
+  <section class="panel p-tools" aria-label="Tools" id="tools">
+    <button data-tool="select" aria-pressed="true" title="Selection (V)" aria-label="Selection tool"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6 1-3 6z"/></svg></button>
+    <button data-tool="ripple" title="Ripple edit (B)" aria-label="Ripple edit tool"><svg viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button>
+    <button data-tool="razor" title="Razor (C)" aria-label="Razor tool"><svg viewBox="0 0 24 24"><path d="M6 4l12 16M18 4L6 20"/></svg></button>
+    <button data-tool="hand" title="Hand (H)" aria-label="Hand tool"><svg viewBox="0 0 24 24"><path d="M8 12V5a2 2 0 0 1 4 0v6m0-4a2 2 0 0 1 4 0v5m0-3a2 2 0 0 1 4 0v4a7 7 0 0 1-14 0v-3a2 2 0 0 1 4 0"/></svg></button>
+    <button data-tool="text" title="Type (T)" aria-label="Type tool"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14"/></svg></button>
+  </section>
+  <!-- Timeline -->
+  <section class="panel p-tl" aria-label="Timeline">
+    <div class="ptabs"><button role="tab" aria-selected="true" id="seq-title">Sequence</button></div>
+    <div class="tlbar"><span class="tc blue big" id="tc-tl">00:00:00:00</span>
+      <button class="tgl" id="snap" aria-pressed="true" title="Snap (S)">Snap</button>
+      <button class="tgl" id="add-marker" title="Add marker (M)">Marker</button>
+      <button class="tgl" id="add-edit" title="Add edit at playhead (Ctrl+K)">Add edit</button>
+      <span class="flex"></span><label class="zoom">Zoom <input type="range" id="zoom" min="8" max="400" value="60" aria-label="Timeline zoom"></label></div>
+    <div class="tl" id="tl">
+      <div class="tl-heads" id="heads"></div>
+      <div class="tl-body" id="tl-body"><div class="ruler" id="ruler"></div><div class="lanes" id="lanes"></div><div class="playhead" id="playhead"><span></span></div></div>
+    </div>
+  </section>
+  <!-- Meters -->
+  <section class="panel p-meter" aria-label="Audio meters"><div class="meters"><div class="scale"><span>0</span><span>-12</span><span>-24</span><span>-36</span><span>-48</span><span>dB</span></div><div class="bar"><i id="mL"></i></div><div class="bar"><i id="mR"></i></div></div><div class="mlabels"><span>L</span><span>R</span></div></section>
+</main>
+<div class="narrow-note"><div><h2>Editing needs a bigger screen</h2><p>The timeline needs at least 900 pixels of width. On this device you can still browse free stock and asset packs and send them to the editor for later.</p><p><a class="btn primary" href="stock.html">Browse free stock</a> <a class="btn" href="packs.html">Asset packs</a></p></div></div>
+<dialog id="dlg"></dialog>
+<script type="module" src="js/editor.js"></script>
+</body></html>

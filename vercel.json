@@ -1,0 +1,36 @@
+{
+ "cleanUrls": false,
+ "headers": [
+  {
+   "source": "/media/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/media/video/100415.mp4",
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-360.mp4"
+  },
+  {
+   "source": "/media/video/:id.mp4",
+   "destination": "https://assets.mixkit.co/videos/:id/:id-360.mp4"
+  },
+  {
+   "source": "/media/thumbs/:id.jpg",
+   "destination": "https://assets.mixkit.co/videos/:id/:id-thumb-360-0.jpg"
+  },
+  {
+   "source": "/media/audio/m:id.mp3",
+   "destination": "https://assets.mixkit.co/music/:id/:id.mp3"
+  },
+  {
+   "source": "/media/audio/s:id.mp3",
+   "destination": "https://assets.mixkit.co/active_storage/sfx/:id/:id-preview.mp3"
+  }
+ ]
+}

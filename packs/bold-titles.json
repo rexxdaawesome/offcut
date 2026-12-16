@@ -1,0 +1,60 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "bold-titles",
+  "name": "Bold Titles",
+  "description": "Big, heavy titles for intros and chapter cards. Add one at the playhead and type over it.",
+  "license": "Offcut presets, free to use in any video.",
+  "items": [
+    {
+      "type": "text",
+      "id": "pop-in",
+      "name": "Pop title",
+      "props": {
+        "text": "Big news",
+        "size": 120,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "slide-up",
+      "name": "Rise up",
+      "props": {
+        "text": "Chapter one",
+        "size": 96,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "outline",
+      "name": "Outline",
+      "props": {
+        "text": "LOUD",
+        "size": 140,
+        "color": "#FFE45C"
+      }
+    },
+    {
+      "type": "text",
+      "id": "neon",
+      "name": "Neon sign",
+      "props": {
+        "text": "Open late",
+        "size": 104,
+        "color": "#B39BFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "pop-in",
+      "name": "Pop, lilac",
+      "props": {
+        "text": "Watch this",
+        "size": 110,
+        "color": "#B39BFF"
+      }
+    }
+  ]
+}

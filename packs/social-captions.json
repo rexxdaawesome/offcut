@@ -1,0 +1,54 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "social-captions",
+  "name": "Social Captions",
+  "description": "Caption styles sized for Shorts, Reels and TikTok. They sit in the lower third, clear of the app buttons.",
+  "license": "Offcut presets, free to use in any video.",
+  "items": [
+    {
+      "type": "text",
+      "id": "karaoke",
+      "name": "Word highlight",
+      "props": {
+        "text": "this is how I edit every video",
+        "size": 60,
+        "color": "#FFFFFF",
+        "y": 0.78
+      }
+    },
+    {
+      "type": "text",
+      "id": "typewriter",
+      "name": "Typed caption",
+      "props": {
+        "text": "wait for it…",
+        "size": 56,
+        "color": "#FFFFFF",
+        "y": 0.78
+      }
+    },
+    {
+      "type": "text",
+      "id": "pop-in",
+      "name": "Pop caption",
+      "props": {
+        "text": "no way",
+        "size": 72,
+        "color": "#FFE45C",
+        "y": 0.75
+      }
+    },
+    {
+      "type": "text",
+      "id": "outline",
+      "name": "Outlined caption",
+      "props": {
+        "text": "part 2",
+        "size": 64,
+        "color": "#FFFFFF",
+        "y": 0.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "glitch-kit",
+  "name": "Glitch Kit",
+  "description": "Digital glitch titles, cold grades, hard transitions and retro bleeps for tech and gaming edits.",
+  "license": "Sound effects from Mixkit, free under the Mixkit License.",
+  "items": [
+    {
+      "type": "text",
+      "id": "glitch",
+      "name": "Glitch title",
+      "props": {
+        "text": "SYSTEM ERROR",
+        "size": 96,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "glitch",
+      "name": "Glitch, lilac",
+      "props": {
+        "text": "loading…",
+        "size": 72,
+        "color": "#B39BFF"
+      }
+    },
+    {
+      "type": "look",
+      "id": "cool-night",
+      "name": "Cold screen",
+      "amount": 100
+    },
+    {
+      "type": "look",
+      "id": "mono",
+      "name": "Monochrome",
+      "amount": 100
+    },
+    {
+      "type": "transition",
+      "id": "zoom",
+      "name": "Zoom glitch",
+      "dur": 0.25
+    },
+    {
+      "type": "transition",
+      "id": "push",
+      "name": "Hard push",
+      "dur": 0.3
+    },
+    {
+      "type": "sfx",
+      "id": "s212",
+      "name": "Retro notification"
+    },
+    {
+      "type": "sfx",
+      "id": "s1000",
+      "name": "Retro alarm"
+    },
+    {
+      "type": "sfx",
+      "id": "s213",
+      "name": "Game over"
+    }
+  ]
+}

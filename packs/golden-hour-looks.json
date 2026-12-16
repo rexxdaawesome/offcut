@@ -1,0 +1,46 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "golden-hour-looks",
+  "name": "Golden Hour Looks",
+  "description": "Five warm grades for travel and outdoor footage. Each one applies at a set strength you can change in Effect Controls.",
+  "license": "Offcut presets, free to use in any video.",
+  "items": [
+    {
+      "type": "look",
+      "id": "golden-hour",
+      "name": "Golden hour",
+      "amount": 100
+    },
+    {
+      "type": "look",
+      "id": "golden-hour",
+      "name": "Golden hour, soft",
+      "amount": 55
+    },
+    {
+      "type": "look",
+      "id": "warm-vintage",
+      "name": "Warm vintage",
+      "amount": 100
+    },
+    {
+      "type": "look",
+      "id": "faded-film",
+      "name": "Faded film",
+      "amount": 80
+    },
+    {
+      "type": "look",
+      "id": "teal-orange",
+      "name": "Sunset teal and orange",
+      "amount": 70
+    },
+    {
+      "type": "look",
+      "id": "matte",
+      "name": "Warm matte",
+      "amount": 60
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "lo-fi-beats",
+  "name": "Lo-fi Beats",
+  "description": "Laid-back tracks for vlogs, study videos and b-roll. Each one is long enough for a full video.",
+  "license": "Music from Mixkit, free under the Mixkit License.",
+  "items": [
+    {
+      "type": "music",
+      "id": "m132",
+      "name": "Hazy After Hours"
+    },
+    {
+      "type": "music",
+      "id": "m738",
+      "name": "Hip Hop 02"
+    },
+    {
+      "type": "music",
+      "id": "m580",
+      "name": "Sun and His Daughter"
+    },
+    {
+      "type": "music",
+      "id": "m130",
+      "name": "Tech House vibes"
+    },
+    {
+      "type": "music",
+      "id": "m32",
+      "name": "Driving Ambition"
+    }
+  ]
+}

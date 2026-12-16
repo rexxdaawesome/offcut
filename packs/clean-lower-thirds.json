@@ -1,0 +1,51 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "clean-lower-thirds",
+  "name": "Clean Lower Thirds",
+  "description": "Name and role tags for interviews and talking heads. Two lines: name first, then what they do.",
+  "license": "Offcut presets, free to use in any video.",
+  "items": [
+    {
+      "type": "text",
+      "id": "lower-third",
+      "name": "Classic",
+      "props": {
+        "text": "Your name\nWhat you do",
+        "size": 44,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lower-third",
+      "name": "Lilac",
+      "props": {
+        "text": "Sam Rivera\nFood writer",
+        "size": 44,
+        "color": "#B39BFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lower-third",
+      "name": "Blue",
+      "props": {
+        "text": "Ana Ortiz\nDirector",
+        "size": 44,
+        "color": "#3D8BFF"
+      }
+    },
+    {
+      "type": "text",
+      "id": "slide-up",
+      "name": "Location tag",
+      "props": {
+        "text": "Lisbon, Portugal",
+        "size": 40,
+        "color": "#FFFFFF",
+        "y": 0.86
+      }
+    }
+  ]
+}

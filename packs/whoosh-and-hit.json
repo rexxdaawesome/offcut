@@ -1,0 +1,55 @@
+{
+  "format": "offcut-pack",
+  "version": 1,
+  "id": "whoosh-and-hit",
+  "name": "Whoosh & Hit",
+  "description": "Whooshes, sweeps and hits to sell your cuts. Put one under each transition.",
+  "license": "Sound effects from Mixkit, free under the Mixkit License.",
+  "items": [
+    {
+      "type": "sfx",
+      "id": "s1489",
+      "name": "Air woosh"
+    },
+    {
+      "type": "sfx",
+      "id": "s1490",
+      "name": "Fast whoosh"
+    },
+    {
+      "type": "sfx",
+      "id": "s1491",
+      "name": "Arrow whoosh"
+    },
+    {
+      "type": "sfx",
+      "id": "s1492",
+      "name": "Cinematic whoosh"
+    },
+    {
+      "type": "sfx",
+      "id": "s166",
+      "name": "Small sweep"
+    },
+    {
+      "type": "sfx",
+      "id": "s1714",
+      "name": "Rocket whoosh"
+    },
+    {
+      "type": "sfx",
+      "id": "s2608",
+      "name": "Air zoom"
+    },
+    {
+      "type": "sfx",
+      "id": "s2909",
+      "name": "Trailer impact"
+    },
+    {
+      "type": "sfx",
+      "id": "s488",
+      "name": "Heartbeat swoosh"
+    }
+  ]
+}

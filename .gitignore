@@ -1,0 +1,6 @@
+node_modules/
+.superpowers/
+dist/
+media/video/
+media/audio/
+media/thumbs/

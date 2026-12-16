@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effects — Offcut</title>
+<meta name="description" content="Text effects, color looks and transitions in Offcut, previewed live. Send any of them to the editor in one click.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/site.css">
+<style>
+.fx-sec{margin:40px 0 8px}
+.fx-sec h2{font-size:clamp(26px,3vw,34px)}
+.fx-sec p{color:var(--dim);margin:8px 0 20px;max-width:60ch}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.fx figure{margin:0;display:grid;gap:10px}
+.fx canvas{width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;display:block}
+.fx figcaption{display:flex;align-items:center;gap:10px}
+.fx figcaption b{flex:1;font-weight:600}
+.jump{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;background:var(--app);padding:12px 0;z-index:3}
+</style></head>
+<body>
+<div data-header></div>
+<main class="wrap">
+  <section class="page-hero"><h1>Effects, looks and transitions</h1>
+  <p>Every preview below is the real effect, drawn the same way the editor draws it. Press Use in editor and it's applied to the clip you have selected, or added at the playhead.</p></section>
+  <nav class="jump" aria-label="Sections"><a class="chip" href="#text" style="display:inline-flex;align-items:center;text-decoration:none">Text effects</a><a class="chip" href="#looks" style="display:inline-flex;align-items:center;text-decoration:none">Looks</a><a class="chip" href="#transitions" style="display:inline-flex;align-items:center;text-decoration:none">Transitions</a></nav>
+  <section class="fx-sec" id="text"><h2>Text effects</h2><p>Titles, captions and lower thirds. Change the words, size, color and position in Effect Controls.</p><div class="fx" id="fx-text"></div></section>
+  <section class="fx-sec" id="looks"><h2>Looks</h2><p>One-click color grades. Each has an intensity slider, and you can fine-tune exposure, contrast, saturation and temperature on top.</p><div class="fx" id="fx-looks"></div></section>
+  <section class="fx-sec" id="transitions"><h2>Transitions</h2><p>Set on the incoming clip. They blend from the clip before it on the same track.</p><div class="fx" id="fx-tr"></div></section>
+</main>
+<div data-footer></div>
+<script type="module" src="js/effects-page.js"></script>
+</body></html>
