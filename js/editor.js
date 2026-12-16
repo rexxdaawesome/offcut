@@ -7,6 +7,7 @@ import { openStore, MemoryStore, writableStore } from './store.js';
 import { fromTemplate } from './templates.js';
 import { TEXT_EFFECTS, LOOKS, TRANSITIONS, filterString } from './effects.js';
 import { renderFrame } from './render.js';
+import { needsCors } from './catalog.js';
 import { take } from './queue.js';
 import { setupExport, exportHint } from './export.js';
 import { setupPacks } from './packs-editor.js';
@@ -73,7 +74,7 @@ function makeEl(m) {
   let el;
   if (m.kind === 'image') { el = new Image(); }
   else { el = document.createElement(m.kind === 'audio' ? 'audio' : 'video'); el.preload = 'auto'; el.playsInline = true; }
-  if (/^https?:/.test(src) && !src.startsWith(location.origin)) el.crossOrigin = 'anonymous';
+  if (needsCors(src)) el.crossOrigin = 'anonymous';
   el.src = src || 'about:invalid';
   return el;
 }
@@ -281,7 +282,7 @@ function renderSource() {
   const m = S.binSel && media(S.binSel);
   if (!m) { $('#src').innerHTML = `<p class="muted">Select a clip in the Project panel to preview it here. Mark In (I) and Out (O), then press Insert (,) or Overwrite (.) to put it on the timeline at the playhead.</p>`; return; }
   const r = srcRange(m), D = m.duration || 5;
-  $('#src').innerHTML = `<div class="src-wrap">${m.kind === 'video' && !m.offline ? `<video id="src-v" src="${esc(srcFor(m))}" controls muted playsinline ${/^https?:/.test(m.src || '') ? 'crossorigin="anonymous"' : ''}></video>` : m.kind === 'image' ? `<img class="ph" style="object-fit:contain" src="${esc(srcFor(m))}" alt="">` : m.kind === 'audio' ? `<audio id="src-v" src="${esc(srcFor(m))}" controls></audio>` : `<div class="ph"></div>`}
+  $('#src').innerHTML = `<div class="src-wrap">${m.kind === 'video' && !m.offline ? `<video id="src-v" src="${esc(srcFor(m))}" controls muted playsinline ${needsCors(srcFor(m)) ? 'crossorigin="anonymous"' : ''}></video>` : m.kind === 'image' ? `<img class="ph" style="object-fit:contain" src="${esc(srcFor(m))}" alt="">` : m.kind === 'audio' ? `<audio id="src-v" src="${esc(srcFor(m))}" controls></audio>` : `<div class="ph"></div>`}
     <div class="src-range" id="src-range"><div class="io" style="left:${(r.in / D) * 100}%;width:${((r.out - r.in) / D) * 100}%"></div></div>
     <div class="src-row"><b>${esc(m.title)}</b><span class="muted">In ${formatTC(r.in)} · Out ${formatTC(r.out)} · ${formatTC(r.out - r.in)}</span></div>
     <div class="src-row"><button class="btn small" data-src="in">Mark In (I)</button><button class="btn small" data-src="out">Mark Out (O)</button><button class="btn small" data-src="clear">Clear</button><span class="flex"></span><button class="btn small" data-src="insert">Insert (,)</button><button class="btn small" data-src="overwrite">Overwrite (.)</button></div>

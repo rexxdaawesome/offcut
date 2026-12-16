@@ -7,6 +7,6 @@
   "smoke": "node tests/smoke.mjs",
   "media": "node scripts/fetch-media.mjs",
   "build": "node scripts/build-dist.mjs",
-  "rewrites": "node scripts/build-rewrites.mjs"
+  "redirects": "node scripts/build-redirects.mjs"
  }
 }

@@ -3,69 +3,71 @@
  "outputDirectory": "dist",
  "framework": null,
  "cleanUrls": false,
- "headers": [
-  {
-   "source": "/media/(.*)",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=31536000, immutable"
-    }
-   ]
-  }
- ],
- "rewrites": [
+ "redirects": [
   {
    "source": "/media/thumbs/99994.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/99994/1718655757/99994-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/99994/1718655757/99994-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/99834.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/99834/1717026441/99834-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/99834/1717026441/99834-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/99841.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/99841/1717105845/99841-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/99841/1717105845/99841-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/100417.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/100417/1724199603/100417-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100417/1724199603/100417-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/video/100415.mp4",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-360.mp4"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-360.mp4",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/100415.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/100223.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/100223/1721860447/100223-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100223/1721860447/100223-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/100195.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/100195/1721338072/100195-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100195/1721338072/100195-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/100228.jpg",
-   "destination": "https://assets.mixkit.co/active_storage/video_items/100228/1721863931/100228-video-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/active_storage/video_items/100228/1721863931/100228-video-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/video/:id.mp4",
-   "destination": "https://assets.mixkit.co/videos/:id/:id-360.mp4"
+   "destination": "https://assets.mixkit.co/videos/:id/:id-360.mp4",
+   "permanent": false
   },
   {
    "source": "/media/thumbs/:id.jpg",
-   "destination": "https://assets.mixkit.co/videos/:id/:id-thumb-360-0.jpg"
+   "destination": "https://assets.mixkit.co/videos/:id/:id-thumb-360-0.jpg",
+   "permanent": false
   },
   {
    "source": "/media/audio/m:id.mp3",
-   "destination": "https://assets.mixkit.co/music/:id/:id.mp3"
+   "destination": "https://assets.mixkit.co/music/:id/:id.mp3",
+   "permanent": false
   },
   {
    "source": "/media/audio/s:id.mp3",
-   "destination": "https://assets.mixkit.co/active_storage/sfx/:id/:id-preview.mp3"
+   "destination": "https://assets.mixkit.co/active_storage/sfx/:id/:id-preview.mp3",
+   "permanent": false
   }
  ]
 }

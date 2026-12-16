@@ -26,3 +26,6 @@ export function queueForEditor(items) {
     return true;
   } catch { return false; }
 }
+// True when a media src may be served from another origin (hosted /media paths redirect to Mixkit),
+// so the element must be requested with CORS or the editor's canvas can't be exported.
+export function needsCors(src) { return !!src && !/^(blob|data):/.test(src); }
