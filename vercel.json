@@ -1,4 +1,7 @@
 {
+ "buildCommand": "node scripts/build-dist.mjs",
+ "outputDirectory": "dist",
+ "framework": null,
  "cleanUrls": false,
  "headers": [
   {
